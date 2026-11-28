@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GetYourGuide and Viator bookings in Odoo, without retyping</title>
+<meta name="description" content="How tour operators can get GetYourGuide and Viator bookings into Odoo automatically: confirmed orders on the right departure, seat control without overbooking, passengers and manifests. Odoo 15 to 20.">
+<link rel="canonical" href="https://alvarracinandres2-droid.github.io/stayvo-site/guides/odoo-getyourguide-viator-bookings.html">
+<meta property="og:title" content="GetYourGuide and Viator bookings in Odoo, without retyping">
+<meta property="og:description" content="How tour operators can get GetYourGuide and Viator bookings into Odoo automatically: confirmed orders on the right departure, seat control without overbooking, passengers and manifests. Odoo 15 to 20.">
+<meta property="og:image" content="https://alvarracinandres2-droid.github.io/stayvo-site/img/frontdesk.jpg">
+<meta property="og:type" content="article">
+<link rel="icon" href="../img/logo.png">
+<style>
+  :root { --teal:#14b8a6; --navy:#0c345c; --ink:#16343d; --muted:#5b707a; --bg:#f4f8f9; --gold:#f7be48; --accent:#ff6b57; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color:var(--ink); background:#fff; line-height:1.55; }
+  a { color:var(--navy); }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+  header { background:linear-gradient(135deg, var(--teal), var(--navy)); color:#fff; }
+  nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0; gap:16px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:700; font-size:22px; color:#fff; text-decoration:none; }
+  .brand img { width:44px; height:44px; border-radius:10px; }
+  .lang a { color:#d9f3f0; margin-left:12px; font-size:14px; }
+  .hero { display:grid; grid-template-columns: 1.05fr 1fr; gap:40px; align-items:center; padding:40px 0 70px; }
+  .hero h1 { font-size:44px; line-height:1.12; margin:0 0 16px; }
+  .hero p { font-size:19px; color:#e3f6f4; margin:0 0 28px; }
+  .cta { display:inline-block; background:var(--gold); color:#2c2408; font-weight:700; padding:14px 26px; border-radius:10px; text-decoration:none; margin:0 10px 10px 0; }
+  .cta.ghost { background:transparent; color:#fff; border:2px solid rgba(255,255,255,.6); }
+  .hero video, .shot { width:100%; border-radius:12px; box-shadow:0 20px 50px rgba(0,20,40,.35); display:block; }
+  .badges { margin-top:18px; font-size:14px; color:#cdeee9; }
+  section { padding:70px 0; }
+  h2 { font-size:32px; margin:0 0 10px; text-align:center; }
+  .sub { text-align:center; color:var(--muted); max-width:720px; margin:0 auto 40px; font-size:18px; }
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; }
+  .card { background:var(--bg); border-radius:14px; padding:24px; }
+  .card h3 { margin:0 0 8px; color:var(--navy); font-size:19px; }
+  .card p { margin:0; color:var(--muted); }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+  .split ul { padding-left:20px; color:var(--muted); }
+  .split li { margin-bottom:8px; }
+  .alt { background:var(--bg); }
+  .plans { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .plan { border:2px solid #dbe7ea; border-radius:16px; padding:28px; text-align:center; background:#fff; }
+  .plan.best { border-color:var(--teal); box-shadow:0 12px 30px rgba(20,184,166,.18); }
+  .plan .price { font-size:40px; font-weight:800; color:var(--navy); margin:10px 0; }
+  .plan small { color:var(--muted); display:block; min-height:44px; }
+  .plan .cta { margin-top:16px; }
+  footer { background:var(--ink); color:#b9cbd1; padding:40px 0; font-size:15px; }
+  footer a { color:#fff; }
+  @media (max-width: 860px) {
+    .hero, .split, .grid, .plans { grid-template-columns:1fr; }
+    .hero h1 { font-size:34px; }
+  }
+</style>
+<style>.article{max-width:820px;margin:0 auto;padding:50px 20px;font-size:17px}.article h1{font-size:36px;line-height:1.2}.article h2{text-align:left;font-size:26px;margin-top:36px}.article li{margin-bottom:8px}.note{background:var(--bg);border-radius:12px;padding:16px 20px}.article .cta{margin-top:10px}</style>
+<style>.cta.demo{background:#14b8a6;color:#fff}</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a class="brand" href="../"><img src="../img/logo.png" alt="Stayvo">Stayvo</a><div class="lang"><a href="../">Home</a><a href="../guides/">Guides</a><a href="../es/guias/reservas-getyourguide-viator-odoo.html">Español</a></div></nav></div></header><main class="article"><h1>GetYourGuide and Viator bookings in Odoo, without retyping</h1>
+
+<p>If you run tours or activities, a good part of your bookings comes from <strong>GetYourGuide</strong> and
+<strong>Viator</strong>. Each one arrives as an e-mail that somebody copies by hand into the calendar: date, tour,
+number of people, names, pick-up. It is slow, and it is how departures get overbooked.</p>
+<h2>What a tour operator needs in Odoo</h2>
+<ul>
+<li>Departures with a fixed number of seats, so a full tour cannot be sold again.</li>
+<li>Every booking linked to its departure, with the passengers and their pick-up point.</li>
+<li>Changes and cancellations applied to the right booking, not lost in the inbox.</li>
+<li>A passenger manifest per departure for the guide, and the itinerary as a PDF.</li>
+</ul>
+<h2>Option 1 · Bookings from the e-mails (GetYourGuide and Viator)</h2>
+<p>The <a href="https://apps.odoo.com/apps/modules/19.0/stayvo_tour_ota">Viator &amp; GetYourGuide Bookings</a> app reads the booking e-mails and creates a
+<strong>confirmed sales order on the right departure</strong>. Changes and cancellations are matched by booking
+reference. If something does not fit (unknown sender, no seats left, missing data) the booking stays in
+<em>To review</em> with the reason, instead of being created wrong. Forward the booking e-mails to Odoo (or paste one): no API integration needed.
+USD 34 in total, including the Tours app.</p>
+<h2>Option 2 · Official GetYourGuide API connector</h2>
+<p>For suppliers connected to the GetYourGuide supplier API, the <a href="https://apps.odoo.com/apps/modules/19.0/stayvo_tour_gyg">GetYourGuide connector</a>
+publishes availability and receives bookings in real time. GetYourGuide asks every connection to go through its
+certification: we help you with it at no extra cost. USD 68 in total, including the Tours app.</p>
+<h2>The base: tours and departures</h2>
+<p>Both options run on <a href="https://apps.odoo.com/apps/modules/19.0/stayvo_tour">Stayvo Tours</a> (USD 19): departures with seats, no overselling, paste
+passengers from Excel or WhatsApp, itinerary PDF, manifest, suppliers and margin per departure. If you also have a
+hotel on Odoo, tours can be charged to the guest's room.</p>
+<p class="note">Odoo 15 to 20, Community and Enterprise. Installation help is free, and we answer within 24 hours:
+paracontarbotones@gmail.com</p>
+<p><a class="cta demo" href="https://stayvo-demo.72-61-12-204.sslip.io/try">Try the live demo (one click)</a>
+<a class="cta" href="https://apps.odoo.com/apps/modules/19.0/stayvo_tour_ota">See the app on the Odoo Apps Store</a></p>
+
+</main><footer><div class="wrap">© Stayvo · Tour and hotel software on Odoo · paracontarbotones@gmail.com<br>Odoo is a trademark of Odoo S.A.; GetYourGuide and Viator are trademarks of their owners. Stayvo is not affiliated with them.</div></footer>
+</body>
+</html>
